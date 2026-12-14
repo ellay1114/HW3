@@ -1,11 +1,9 @@
 package il.ac.tau.cs.software1.pacman;
 
-import java.util.*;
-
 import il.ac.tau.cs.software1.core.*;
 import il.ac.tau.cs.software1.framework.*;
 import il.ac.tau.cs.software1.math.*;
-import il.ac.tau.cs.software1.pacman.*;
+import java.util.*;
 
 
 public class PacmanGameApplication implements IGameLogic {
@@ -30,12 +28,8 @@ public class PacmanGameApplication implements IGameLogic {
 		// Read scene
 		objects = PacmanSceneReader.readScene("resources/scenes/second.txt");
 		
-		// Try it (after Question 13): replace this loop by a single call to GameObjects.findAll
-		for (PacmanGameObject obj : objects)
-			if (obj instanceof PacmanPlayer) {
-				player = (PacmanPlayer)obj;
-				break;
-			}
+		// Get the first player
+		player = GameObjects.findAll(objects, PacmanPlayer.class).get(0);
 	}
 	
 	public void handleInput(EInputType input) {

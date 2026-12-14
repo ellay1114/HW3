@@ -123,8 +123,12 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
      */
     public Polynomial getFirstDerivation() {
-        // TODO (Question 5): implement
-        return null;
+        double[] derived_coefficients = new double[Math.max(1, this.getDegree())];
+        for (int i = 0; i < derived_coefficients.length; i++) {
+            derived_coefficients[i] = this.coefficients[i + 1] * (i + 1);
+        }
+
+        return new Polynomial(derived_coefficients);
     }
 
     /*

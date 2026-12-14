@@ -123,7 +123,12 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
      */
     public Polynomial getFirstDerivation() {
-        double[] derived_coefficients = new double[Math.max(1, this.getDegree())];
+        int degree = this.getDegree();
+        if (degree == 0) {
+            return new Polynomial();
+        }
+
+        double[] derived_coefficients = new double[degree];
         for (int i = 0; i < derived_coefficients.length; i++) {
             derived_coefficients[i] = this.coefficients[i + 1] * (i + 1);
         }
